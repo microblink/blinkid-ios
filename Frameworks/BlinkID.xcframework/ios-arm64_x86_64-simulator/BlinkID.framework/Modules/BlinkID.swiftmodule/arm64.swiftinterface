@@ -40,7 +40,8 @@ public enum OtaServiceURL {
 @_hasMissingDesignatedInitializers final public class BlinkIDSdk : Swift.Sendable {
   @BlinkID.ProcessingActor final public func createScanningSession(sessionSettings: BlinkID.BlinkIDSessionSettings = BlinkIDSessionSettings()) async throws -> BlinkID.BlinkIDSession
   @BlinkID.ProcessingActor public static func createBlinkIDSdk(withSettings settings: BlinkID.BlinkIDSdkSettings) async throws -> BlinkID.BlinkIDSdk
-  public static func refreshLicenseLease() async throws
+  @discardableResult
+  public static func refreshLicenseLease() async throws -> Foundation.Date
   @BlinkID.ProcessingActor public static func terminateBlinkIDSdk()
   @BlinkID.ProcessingActor public static func terminateBlinkIDSdkAndDeleteCachedResources()
   public static func deleteCachedResources(resourcesLocalFolder: Swift.String = "MLModels", otaResourcesLocalFolder: Swift.String = "OTAMLModels")
